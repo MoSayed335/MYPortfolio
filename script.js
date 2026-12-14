@@ -1,729 +1,383 @@
-/**
- * Mohamed Sayed — Modern Personal Portfolio
- * Vanilla JavaScript Engine: Dynamic Typing, 3D Tilt, Particle Canvas, Projects Filter, Lightbox
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-  'use strict';
-
-  // -------------------------------------------------------------
-  // 1. DATA: CURATED GITHUB PROJECTS FROM @MoSayed335
-  // -------------------------------------------------------------
-  const GITHUB_PROJECTS = [
-    {
-      id: 'servers-booking',
-      title: 'Domestic Services Booking Platform',
-      category: 'backend',
-      language: 'C#',
-      stars: 5,
-      githubUrl: 'https://github.com/MoSayed335/Servers-Booking-Platform',
-      demoUrl: 'https://github.com/MoSayed335/Servers-Booking-Platform',
-      icon: 'fa-solid fa-server',
-      gradient: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-      accentColor: '#38bdf8',
-      description: 'Full-scale on-demand domestic services marketplace with 10 modules, Clean Architecture, and 3-tier access (Client/Worker/Admin). Features 5-step booking wizard, SignalR live chat, Stripe escrow payments, client/worker wallets, and real-time worker availability.',
-      tags: ['C#', 'ASP.NET Core', 'Clean Architecture', 'CQRS', 'SignalR', 'Stripe', 'SQL Server', 'FCM']
-    },
-    {
-      id: 'ecommerce-api',
-      title: 'E-Commerce Enterprise Web API',
-      category: 'backend',
-      language: 'C#',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/Ecommerce-API',
-      demoUrl: 'https://github.com/MoSayed335/Ecommerce-API',
-      icon: 'fa-solid fa-cart-shopping',
-      gradient: 'linear-gradient(135deg, #09203f 0%, #537895 100%)',
-      accentColor: '#00f5d4',
-      description: 'Production-grade RESTful API with 34 endpoints across 6 core modules. Architected using Clean Architecture and Repository Pattern. Implements JWT Authentication with Refresh Token rotation, 3-tier RBAC, OTP email verification, and Stripe Checkout.',
-      tags: ['ASP.NET Core Web API', 'Clean Architecture', 'JWT & Refresh Tokens', 'RBAC', 'Stripe', 'EF Core']
-    },
-    {
-      id: 'cinema-system',
-      title: 'Cinema Management & Ticketing',
-      category: 'fullstack',
-      language: 'C# / HTML',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/Cinema',
-      demoUrl: 'https://github.com/MoSayed335/Cinema',
-      icon: 'fa-solid fa-film',
-      gradient: 'linear-gradient(135deg, #240b36 0%, #c31432 100%)',
-      accentColor: '#f43f5e',
-      description: 'Comprehensive full-stack cinema ticketing system built in .NET 9 managing movies, dynamic showtimes, seat-type allocations, and automated tiered ticket pricing. Features 4-tier RBAC (SuperAdmin, Admin, Employee, Customer) and Stripe checkout.',
-      tags: ['.NET 9', 'ASP.NET Core MVC', 'SQL Server', 'Stripe', 'Dynamic Pricing', 'RBAC']
-    },
-    {
-      id: 'event-reg',
-      title: 'Event Registration & Ticketing API',
-      category: 'backend',
-      language: 'C#',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/CodeAlpha_Event_Registration_System',
-      demoUrl: 'https://github.com/MoSayed335/CodeAlpha_Event_Registration_System',
-      icon: 'fa-solid fa-calendar-check',
-      gradient: 'linear-gradient(135deg, #134e5e 0%, #71b280 100%)',
-      accentColor: '#10b981',
-      description: 'Scalable event management system engineered during CodeAlpha internship. Handles attendee self-registration, capacity monitoring, ticket generation, QR validation, and event lifecycle coordination.',
-      tags: ['C#', 'ASP.NET Core', 'EF Core', 'CodeAlpha', 'Event Management']
-    },
-    {
-      id: 'job-board',
-      title: 'Job Board & Recruitment Platform',
-      category: 'backend',
-      language: 'C#',
-      stars: 3,
-      githubUrl: 'https://github.com/MoSayed335/CodeAlpha_JobBoardPlatform',
-      demoUrl: 'https://github.com/MoSayed335/CodeAlpha_JobBoardPlatform',
-      icon: 'fa-solid fa-briefcase',
-      gradient: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)',
-      accentColor: '#60a5fa',
-      description: 'Multi-tenant applicant tracking and job posting platform. Supports company profiles, candidate applications, automated resume parsing, status workflow tracking, and recruiter review dashboards.',
-      tags: ['ASP.NET Core', 'SQL Server', 'Recruitment Workflow', 'Clean Code']
-    },
-    {
-      id: 'restaurant-pos',
-      title: 'Restaurant Order & Management POS',
-      category: 'backend',
-      language: 'C#',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/CodeAlpha_RestaurantManagementSystem',
-      demoUrl: 'https://github.com/MoSayed335/CodeAlpha_RestaurantManagementSystem',
-      icon: 'fa-solid fa-utensils',
-      gradient: 'linear-gradient(135deg, #42275a 0%, #734b6d 100%)',
-      accentColor: '#c084fc',
-      description: 'End-to-end restaurant management system controlling floor table reservations, menu categorization, automated billing calculations, real-time kitchen order dispatching, and sales analytics.',
-      tags: ['C#', 'Order Dispatch', 'Table Reservations', 'POS Billing', 'EF Core']
-    },
-    {
-      id: 'cqrs-architecture',
-      title: 'CQRS & MediatR Architecture Engine',
-      category: 'architecture',
-      language: 'C#',
-      stars: 3,
-      githubUrl: 'https://github.com/MoSayed335/CQRS',
-      demoUrl: 'https://github.com/MoSayed335/CQRS',
-      icon: 'fa-solid fa-sitemap',
-      gradient: 'linear-gradient(135deg, #1f1c2c 0%, #928dab 100%)',
-      accentColor: '#a78bfa',
-      description: 'Reference implementation of Command Query Responsibility Segregation (CQRS) with MediatR in ASP.NET Core. Decouples read and write workloads with pipeline behaviors, validation, and domain notifications.',
-      tags: ['CQRS', 'MediatR', 'Clean Architecture', 'Pipeline Behaviors', 'SOLID']
-    },
-    {
-      id: 'hangfire-worker',
-      title: 'Hangfire Distributed Background Jobs',
-      category: 'architecture',
-      language: 'C#',
-      stars: 3,
-      githubUrl: 'https://github.com/MoSayed335/HANGFIRE',
-      demoUrl: 'https://github.com/MoSayed335/HANGFIRE',
-      icon: 'fa-solid fa-clock-rotate-left',
-      gradient: 'linear-gradient(135deg, #141e30 0%, #243b55 100%)',
-      accentColor: '#38bdf8',
-      description: 'Asynchronous task runner and job scheduling architecture using Hangfire and SQL Server. Implements recurring cron jobs, delayed background workers, queue prioritization, and failure retry logic.',
-      tags: ['Hangfire', 'Background Tasks', 'Distributed Queues', 'Cron Jobs', 'C#']
-    },
-    {
-      id: 'student-attendance',
-      title: 'Student Attendance Mobile Solution',
-      category: 'mobile',
-      language: 'Dart',
-      stars: 5,
-      githubUrl: 'https://github.com/MoSayed335/student_attendance',
-      demoUrl: 'https://github.com/MoSayed335/student_attendance',
-      icon: 'fa-solid fa-mobile-screen-button',
-      gradient: 'linear-gradient(135deg, #004e92 0%, #000428 100%)',
-      accentColor: '#00bbf9',
-      description: 'Cross-platform mobile application designed for higher education institutes. Manages student lecture attendance verification, QR scanning, absence alerts, and automated academic reporting.',
-      tags: ['Dart', 'Flutter', 'Mobile', 'QR Scanner', 'Academic System']
-    },
-    {
-      id: 'lost-and-found',
-      title: 'Lost & Found Intelligent Reporting API',
-      category: 'backend',
-      language: 'C#',
-      stars: 2,
-      githubUrl: 'https://github.com/MoSayed335/LostAndFound.API',
-      demoUrl: 'https://github.com/MoSayed335/LostAndFound.API',
-      icon: 'fa-solid fa-magnifying-glass-location',
-      gradient: 'linear-gradient(135deg, #3a1c71 0%, #d76d77 100%)',
-      accentColor: '#fb7185',
-      description: 'RESTful API for campus-wide lost and found item management. Includes photo attachments, item categorization, matching algorithm, ownership claim verifications, and email notifications.',
-      tags: ['ASP.NET Core Web API', 'EF Core', 'File Upload', 'Notifications']
-    },
-    {
-      id: 'exams-management',
-      title: 'Examination & Grading Automation',
-      category: 'backend',
-      language: 'C#',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/Exams_Manegment_System',
-      demoUrl: 'https://github.com/MoSayed335/Exams_Manegment_System',
-      icon: 'fa-solid fa-graduation-cap',
-      gradient: 'linear-gradient(135deg, #1a2a6c 0%, #b21f1f 100%)',
-      accentColor: '#f59e0b',
-      description: 'Backend platform for online examination management, question banks, timed student test sessions, automated grading algorithms, and comprehensive statistical scorecards.',
-      tags: ['C#', 'Automated Grading', 'Timers & Concurrency', 'SQL Server']
-    },
-    {
-      id: 'ecommerce-mvc',
-      title: 'E-Commerce Full-Stack MVC Portal',
-      category: 'fullstack',
-      language: 'C# / HTML',
-      stars: 4,
-      githubUrl: 'https://github.com/MoSayed335/Ecommerce',
-      demoUrl: 'https://github.com/MoSayed335/Ecommerce',
-      icon: 'fa-solid fa-bag-shopping',
-      gradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
-      accentColor: '#10b981',
-      description: 'Complete e-commerce web storefront built with ASP.NET Core MVC (.NET 9) and Bootstrap UI. Features dynamic product catalog, shopping cart sessions, customer accounts, and checkout workflows.',
-      tags: ['ASP.NET Core MVC', '.NET 9', 'Session Cart', 'Bootstrap UI', 'SQL Server']
-    }
-  ];
-
-  // -------------------------------------------------------------
-  // 2. DYNAMIC TEXT TYPING EFFECT (HERO)
-  // -------------------------------------------------------------
-  const TYPING_TITLES = [
-    'Backend .NET Developer',
-    'ASP.NET Core & C# Architect',
-    'Clean Architecture Specialist',
-    'Full-Stack Software Engineer',
-    'RESTful API Engineer'
-  ];
-
-  const typingElem = document.getElementById('typingEffect');
-  let titleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 100;
-
-  function typeEffect() {
-    if (!typingElem) return;
-
-    const currentTitle = TYPING_TITLES[titleIndex];
-
-    if (isDeleting) {
-      typingElem.textContent = currentTitle.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 45;
-    } else {
-      typingElem.textContent = currentTitle.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 95;
-    }
-
-    if (!isDeleting && charIndex === currentTitle.length) {
-      typingSpeed = 1800; // Pause at full word
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      titleIndex = (titleIndex + 1) % TYPING_TITLES.length;
-      typingSpeed = 450;
-    }
-
-    setTimeout(typeEffect, typingSpeed);
+import "@fontsource-variable/geist/index.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "./style.css";
+import {
+  projects,
+  certificates,
+  resumes,
+  contact,
+  profile,
+  skills,
+  journey,
+  ids,
+} from "./src/data.js";
+import { system, rail, logo } from "./src/system.js";
+import { labs, initLabs } from "./src/labs.js";
+import {
+  $,
+  dialog,
+  btn,
+  link,
+  num,
+  open,
+  api,
+  study,
+  viewer,
+  copy,
+  selector,
+  projectRow,
+  timeline,
+  gallery,
+} from "./src/library.js";
+const params = new URLSearchParams(location.search),
+  quick = params.get("view") === "recruiter";
+let role = resumes.find((r) => r.id === params.get("role"));
+const root = document.documentElement;
+const media = matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = () => media.matches || root.classList.contains("reduce");
+root.classList.toggle("light", localStorage.theme === "light");
+root.classList.toggle("reduce", localStorage.motion === "reduce");
+const icon = (d) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const sun = icon(
+  '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+);
+const arrow = icon('<path d="M12 3v18m-7-7 7 7 7-7"/>');
+const apiIcon = icon('<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>');
+const nav = ["journey", "projects", "credentials", "resumes", "contact"];
+const title = (id) => id[0].toUpperCase() + id.slice(1);
+const label = (i) =>
+  `<small class="label">Chapter ${num(i)} <i></i> ${journey[i]}</small>`;
+const chapter = (i, html, cls = "") =>
+  `<section id="${ids[i]}" class="${cls}" tabindex="-1">${html}</section>`;
+const contactLinks = `<div class="tools"><a class="primary" href="mailto:${contact.email}">Get in touch ↗</a>${btn("copy", "Copy email")}${link(contact.github, "GitHub")}${link(contact.linkedin, "LinkedIn")}</div>`;
+const hero = () =>
+  chapter(
+    0,
+    `<div class="heroCopy">${label(0)}
+<h1><span>Beyond</span><span>the <em>Code</em><b>.</b></span></h1>
+<div class="intro"><h2>${profile.name}</h2><p>${profile.headline}</p></div>
+<div class="tools">${btn("logic", "Start the journey " + arrow, "primary")}${btn("projects", "Explore projects ↗")}</div>
+<div class="cinemaSlot"><button id="cinemaEnter"><svg viewBox="0 0 36 24" aria-hidden="true"><ellipse cx="18" cy="12" rx="16" ry="8" transform="rotate(-22 18 12)"/><path d="M15 7L23 12 15 17Z"/></svg>Enter Cinematic Experience</button></div><div class="shortcuts"><a href="#resumes">View resumes ↗</a><a href="#contact">Contact me ↗</a></div></div><div class="art">${system()}</div>
+<div class="heroFoot"><span><i></i> ${profile.location}</span><span>From curiosity to engineering.</span>${btn("api", apiIcon + " Explore my API")}</div>`,
+    "hero",
+  );
+const chapters = () =>
+  labs
+    .map(([a, b, desc, stack, content], i) =>
+      chapter(
+        i + 1,
+        `<div>${label(i + 1)}<h2>${a}<br><em>${b}</em></h2><p>${desc}</p><aside>${stack}</aside></div><div class="lab"><small>Fig. ${num(i + 1)} / ${["Array explorer", "Relational model", "Request simulation", "Dependency map", "Test simulation", "Access simulation"][i]}</small>${content}</div>`,
+        "split",
+      ),
+    )
+    .join("");
+const head = (i, a, b) => label(i) + `<h2>${a} <em>${b}</em></h2>`;
+const projectsSection = chapter(
+  7,
+  head(7, "Selected", "projects.") +
+    '<div id="work"></div><div class="tools">' +
+    link(contact.github, "All repositories") +
+    btn("resumes", "View resumes →") +
+    "</div>",
+);
+const milestones = chapter(
+  8,
+  head(8, "Progress leaves", "evidence.") +
+    '<div id="collection"></div><h3>Education & experience</h3>' +
+    timeline,
+);
+const identity = chapter(
+  9,
+  head(9, "Choose your", "perspective.") + '<div id="picker"></div>',
+);
+const closing = chapter(
+  10,
+  `<div>${head(10, "The journey is still", "being written.")}<p>I’m looking for opportunities to build backend systems, learn from a team and put my work to the test.</p><a href="mailto:${contact.email}">${contact.email}</a>${contactLinks}<div class="tools">${btn("resumes", "Choose a resume")}${btn("journey", "Back to the beginning ↑")}</div></div><div class="endMark"><svg viewBox="0 0 61 60" aria-label="System converging into MS"></svg></div>`,
+  "split",
+);
+const recruiter = () =>
+  chapter(
+    0,
+    `<small class="label">Recruiter view / ${profile.location}</small><h1>${profile.name}</h1><h3>${profile.headline}</h3><p>${profile.education}</p><p id="summary"></p><aside id="stack"></aside>${contactLinks}`,
+  ) +
+  chapter(9, '<h2>Role-specific resumes</h2><div id="picker"></div>') +
+  chapter(7, '<h2>Featured work</h2><div id="work"></div>') +
+  chapter(
+    8,
+    '<h2>Credentials & experience</h2><div id="quickCert" class="tools"></div>' +
+      timeline,
+  ) +
+  chapter(10, "<h2>" + contact.email + "</h2>" + contactLinks);
+$("#app").innerHTML =
+  `<a class="skip" href="#journey">Skip navigation</a><header><div class="bar"><a class="brand" href="#journey" aria-label="Mohamed Sayed, beginning">${logo}<span>Mohamed Sayed</span></a><nav>${nav.map((id) => '<a href="#' + id + '">' + title(id) + "</a>").join("")}</nav>
+<div class="actions"><button data-do="theme" aria-label="Toggle theme" title="Toggle theme">${sun}</button><button data-do="palette" aria-label="Command palette" title="Ctrl + K">⌘ K</button>${btn("switch", quick ? "Journey ↗" : "Recruiter view ↗", "switch")}<button class="mobile" data-do="palette" aria-label="Menu">☰</button></div></div></header>
+<main class="${quick ? "quick" : ""}">${quick ? recruiter() : hero() + chapters() + projectsSection + milestones + identity + closing}</main>
+<footer>${btn("motion", "Reduce motion")}${btn("api", "Explore my API")}${btn("palette", "Commands　Ctrl K")}</footer>
+${quick ? "" : `<div class="progress"><button data-do="palette" id="current"></button><div class="ticks">${ids.map((id, i) => `<a href="#${id}" title="${journey[i]}" aria-label="${journey[i]}"></a>`).join("")}</div><svg viewBox="0 0 100 60" aria-hidden="true"></svg>${btn("motion", "Reduce motion")}</div>`}`;
+function update() {
+  const active = role || resumes[0];
+  $("#picker").innerHTML = selector(role);
+  $("#picker .selected").setAttribute("aria-pressed", "true");
+  $("#picker").style.setProperty("--role", active.color);
+  const featured = role
+    ? role.projects.map((id) => projects.find((p) => p.id === id))
+    : projects;
+  $("#work").innerHTML = (quick ? featured.slice(0, 3) : projects)
+    .map(projectRow)
+    .join("");
+  if (role)
+    document
+      .querySelectorAll(".project")
+      .forEach((b) =>
+        b.classList.toggle(
+          "match",
+          role.projects.includes(b.dataset.do.split(":")[1]),
+        ),
+      );
+  if (quick) {
+    $("#summary").textContent = role?.description || profile.summary;
+    $("#stack").textContent =
+      role?.skills || skills.backend + " · " + skills.data;
+    $("#quickCert").innerHTML = certificates
+      .filter((c) => (role ? role.certificates.includes(c.id) : c.featured))
+      .map((c) => btn("doc:" + c.id, c.title + " ↗"))
+      .join("");
   }
-
-  typeEffect();
-
-  // -------------------------------------------------------------
-  // 3. PROJECT GRID RENDERING & FILTERING
-  // -------------------------------------------------------------
-  const projectsGrid = document.getElementById('projectsGrid');
-  const filterTabs = document.getElementById('projectFilterTabs');
-  const searchInput = document.getElementById('projectSearchInput');
-  const searchCountBadge = document.getElementById('searchResultCount');
-
-  let activeFilter = 'all';
-  let activeSearch = '';
-
-  function renderProjects() {
-    if (!projectsGrid) return;
-
-    const filtered = GITHUB_PROJECTS.filter(p => {
-      const matchesCategory = (activeFilter === 'all') || (p.category === activeFilter);
-      const matchesSearch = activeSearch === '' || 
-        p.title.toLowerCase().includes(activeSearch) ||
-        p.description.toLowerCase().includes(activeSearch) ||
-        p.tags.some(t => t.toLowerCase().includes(activeSearch)) ||
-        p.language.toLowerCase().includes(activeSearch);
-      return matchesCategory && matchesSearch;
-    });
-
-    if (searchCountBadge) {
-      searchCountBadge.textContent = `${filtered.length} project${filtered.length === 1 ? '' : 's'}`;
-    }
-
-    if (filtered.length === 0) {
-      projectsGrid.innerHTML = `
-        <div class="no-projects-msg glass-panel text-center" style="grid-column: 1 / -1; padding: 48px 24px;">
-          <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; color: var(--text-subtle); margin-bottom: 16px; display: block;"></i>
-          <h3 style="font-size: 1.3rem; margin-bottom: 8px;">No repositories matching your criteria</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">Try refining your search keyword or selecting "All Projects".</p>
-        </div>
-      `;
-      return;
-    }
-
-    projectsGrid.innerHTML = filtered.map(p => `
-      <article class="project-card glass-panel" data-id="${p.id}" data-category="${p.category}">
-        <!-- Visual Banner with Tech Logo & Ambient Mesh -->
-        <div class="card-banner" style="background: ${p.gradient};">
-          <div class="banner-ambient" style="background: radial-gradient(circle at 50% 50%, ${p.accentColor}33 0%, transparent 70%);"></div>
-          <div class="banner-icon-badge" style="color: ${p.accentColor};">
-            <i class="${p.icon}"></i>
-          </div>
-          <div class="banner-stars" title="${p.stars} GitHub Stars">
-            <i class="fa-solid fa-star"></i>
-            <span>${p.stars}</span>
-          </div>
-        </div>
-
-        <div class="card-body">
-          <div class="project-title-row">
-            <h3 class="project-title">${p.title}</h3>
-            <span class="project-lang-badge">${p.language}</span>
-          </div>
-
-          <p class="project-description">${p.description}</p>
-
-          <div class="tech-tags-list">
-            ${p.tags.map(t => `<span class="tech-pill">${t}</span>`).join('')}
-          </div>
-
-          <div class="project-actions">
-            <a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-demo">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              <span>Live Demo</span>
-            </a>
-            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-code">
-              <i class="fa-brands fa-github"></i>
-              <span>View Code</span>
-            </a>
-          </div>
-        </div>
-      </article>
-    `).join('');
-
-    // Reattach 3D tilt handlers to freshly rendered cards
-    initCard3DTilt();
-  }
-
-  // Filter button click handler
-  if (filterTabs) {
-    filterTabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-
-      filterTabs.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter || 'all';
-      playChime(440, 0.05);
-      renderProjects();
-    });
-  }
-
-  // Search input handler
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      activeSearch = e.target.value.trim().toLowerCase();
-      renderProjects();
-    });
-  }
-
-  // Initial render
-  renderProjects();
-
-  // -------------------------------------------------------------
-  // 4. 3D PERSPECTIVE TILT EFFECT
-  // -------------------------------------------------------------
-  function initCard3DTilt() {
-    const tiltElements = document.querySelectorAll('.project-card, .certificate-card, #heroProfileCard');
-
-    tiltElements.forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -9; // Max 9 deg
-        const rotateY = ((x - centerX) / centerX) * 9;
-
-        el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
-      });
-
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
-  }
-
-  initCard3DTilt();
-
-  // -------------------------------------------------------------
-  // 5. LIGHTBOX / IMAGE MODAL
-  // -------------------------------------------------------------
-  const lightboxModal = document.getElementById('imageLightboxModal');
-  const lightboxImage = document.getElementById('lightboxImage');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
-  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-
-  function openLightbox(imgSrc, captionText) {
-    if (!lightboxModal || !lightboxImage) return;
-    lightboxImage.src = imgSrc;
-    if (lightboxCaption) {
-      lightboxCaption.textContent = captionText || 'Image Preview';
-    }
-    lightboxModal.classList.add('active');
-    lightboxModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    playChime(580, 0.06);
-  }
-
-  function closeLightbox() {
-    if (!lightboxModal) return;
-    lightboxModal.classList.remove('active');
-    lightboxModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
-  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightboxModal && lightboxModal.classList.contains('active')) {
-      closeLightbox();
-    }
-  });
-
-  // Attach Lightbox triggers to Certificate cards & Campus photos & Journey thumbs
-  document.querySelectorAll('.certificate-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const src = card.dataset.img;
-      const title = card.dataset.certTitle || 'Certificate Preview';
-      if (src) openLightbox(src, title);
-    });
-  });
-
-  document.querySelectorAll('.campus-photo-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const src = item.dataset.img;
-      const caption = item.dataset.caption || 'Campus View';
-      if (src) openLightbox(src, caption);
-    });
-  });
-
-  document.querySelectorAll('.gallery-thumb-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const src = item.dataset.img;
-      const caption = item.dataset.caption || 'Highlight Moment';
-      if (src) openLightbox(src, caption);
-    });
-  });
-
-  // -------------------------------------------------------------
-  // 6. SCROLL PROGRESS & NAVIGATION HIGHLIGHT
-  // -------------------------------------------------------------
-  const progressBar = document.getElementById('scrollProgressBar');
-  const mainHeader = document.getElementById('mainHeader');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const scrollToTopBtn = document.getElementById('scrollToTopBtn');
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = (scrollTop / docHeight) * 100;
-
-    if (progressBar) {
-      progressBar.style.width = `${progress}%`;
-    }
-
-    if (mainHeader) {
-      if (scrollTop > 40) {
-        mainHeader.classList.add('scrolled');
-      } else {
-        mainHeader.classList.remove('scrolled');
-      }
-    }
-  }, { passive: true });
-
-  // Scroll to top button
-  if (scrollToTopBtn) {
-    scrollToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      playChime(620, 0.08);
-    });
-  }
-
-  // Active section indicator via IntersectionObserver
-  const sections = document.querySelectorAll('section[id]');
-  const observerOptions = {
-    root: null,
-    rootMargin: '-20% 0px -60% 0px',
-    threshold: 0
-  };
-
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          if (link.dataset.nav === id) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach(sec => navObserver.observe(sec));
-
-  // Mobile menu toggle
-  const mobileToggleBtn = document.getElementById('mobileMenuToggle');
-  const navMenu = document.getElementById('navMenu');
-
-  if (mobileToggleBtn && navMenu) {
-    mobileToggleBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      const isOpen = navMenu.classList.contains('open');
-      mobileToggleBtn.setAttribute('aria-expanded', isOpen);
-    });
-
-    // Close when clicking nav link
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-      });
-    });
-  }
-
-  // -------------------------------------------------------------
-  // 7. INTERACTIVE PARTICLES AMBIENT CANVAS
-  // -------------------------------------------------------------
-  const canvas = document.getElementById('ambientCanvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const particles = [];
-    const particleCount = Math.min(Math.floor(window.innerWidth / 18), 75);
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.size = Math.random() * 2 + 0.6;
-        this.speedX = (Math.random() - 0.5) * 0.45;
-        this.speedY = (Math.random() - 0.5) * 0.45;
-        this.color = Math.random() > 0.4 ? 'rgba(0, 245, 212,' : 'rgba(157, 78, 221,';
-        this.alpha = Math.random() * 0.5 + 0.15;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x < 0) this.x = width;
-        if (this.x > width) this.x = 0;
-        if (this.y < 0) this.y = height;
-        if (this.y > height) this.y = 0;
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `${this.color}${this.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(0, 245, 212, 0.4)';
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Connect nearby particles with subtle glowing lines
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 110) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 245, 212, ${0.12 * (1 - dist / 110)})`;
-            ctx.lineWidth = 0.7;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-
-      requestAnimationFrame(animateParticles);
-    }
-
-    animateParticles();
-  }
-
-  // -------------------------------------------------------------
-  // 8. INTERACTIVE CONTACT FORM HANDLER
-  // -------------------------------------------------------------
-  const contactForm = document.getElementById('contactForm');
-  const formFeedback = document.getElementById('formFeedback');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+}
+update();
+const commands = () => [
+  ...ids.map((id, i) => [id, num(i) + " / " + title(id) + " · " + journey[i]]),
+  ["cinema", "Enter Cinematic Experience"],
+  ["api", "Explore my API"],
+  ["switch", quick ? "Switch to journey" : "Recruiter view"],
+  ["theme", "Toggle theme"],
+  ["motion", "Reduce motion"],
+  ["copy", "Copy email"],
+  ["github", "GitHub"],
+  ["linkedin", "LinkedIn"],
+  ...resumes.map((r) => ["doc:" + r.id, "Resume / " + r.title]),
+  ...projects.map((p) => ["case:" + p.id, "Project / " + p.title]),
+];
+function palette() {
+  open(
+    "Navigate",
+    '<input type="search" placeholder="Find a chapter, resume or action" aria-label="Search commands"><div id="commands"></div>',
+  );
+  const input = $("dialog input");
+  input.oninput = () =>
+    ($("#commands").innerHTML =
+      commands()
+        .filter(([, t]) => t.toLowerCase().includes(input.value.toLowerCase()))
+        .map(([a, t]) => btn(a, t))
+        .join("") || "No matches");
+  input.oninput();
+  input.focus();
+  dialog.onkeydown = (e) => {
+    const items = [input, ...document.querySelectorAll("#commands button")];
+    let i = items.indexOf(document.activeElement);
+    if (e.key === "Enter" && !i) {
       e.preventDefault();
-
-      const nameInput = document.getElementById('contactName');
-      const emailInput = document.getElementById('contactEmail');
-      const subjectInput = document.getElementById('contactSubject');
-      const messageInput = document.getElementById('contactMessage');
-
-      let isValid = true;
-
-      // Simple validation
-      if (!nameInput.value.trim()) {
-        document.getElementById('nameError').textContent = 'Please enter your name.';
-        isValid = false;
-      } else {
-        document.getElementById('nameError').textContent = '';
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value.trim())) {
-        document.getElementById('emailError').textContent = 'Please enter a valid email address.';
-        isValid = false;
-      } else {
-        document.getElementById('emailError').textContent = '';
-      }
-
-      if (!subjectInput.value.trim()) {
-        document.getElementById('subjectError').textContent = 'Please provide a subject.';
-        isValid = false;
-      } else {
-        document.getElementById('subjectError').textContent = '';
-      }
-
-      if (!messageInput.value.trim() || messageInput.value.trim().length < 10) {
-        document.getElementById('messageError').textContent = 'Message must be at least 10 characters.';
-        isValid = false;
-      } else {
-        document.getElementById('messageError').textContent = '';
-      }
-
-      if (!isValid) return;
-
-      const submitBtn = document.getElementById('contactSubmitBtn');
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending Message...</span>`;
-      submitBtn.disabled = true;
-
-      setTimeout(() => {
-        submitBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Message Sent!</span>`;
-        if (formFeedback) {
-          formFeedback.className = 'form-feedback success';
-          formFeedback.innerHTML = `
-            <strong>Thank you, ${nameInput.value.trim()}!</strong><br>
-            Your message has been received. I will review it and respond to <em>${emailInput.value.trim()}</em> shortly.
-          `;
-        }
-        playChime(750, 0.12);
-        contactForm.reset();
-
-        setTimeout(() => {
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
-        }, 4000);
-      }, 1200);
-    });
-  }
-
-  // -------------------------------------------------------------
-  // 9. SUBTLE SOUND SYNTHESIZER (WEB AUDIO API)
-  // -------------------------------------------------------------
-  let soundEnabled = false;
-  let audioCtx = null;
-  const soundToggleBtn = document.getElementById('soundToggleBtn');
-  const soundIcon = document.getElementById('soundIcon');
-
-  function initAudio() {
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) audioCtx = new AudioContext();
+      items[1]?.click();
     }
-  }
-
-  function playChime(freq = 440, duration = 0.08) {
-    if (!soundEnabled || !audioCtx) return;
-    try {
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + duration);
-
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {
-      // Audio not permitted
+    if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      items[
+        (items.length + i + (e.key === "ArrowUp" ? -1 : 1)) % items.length
+      ].focus();
     }
+  };
+}
+function preferences() {
+  document.querySelectorAll("[data-do=motion]").forEach((b) => {
+    b.textContent = media.matches
+      ? "Reduced motion · OS"
+      : reduced()
+        ? "Enable motion"
+        : "Reduce motion";
+    b.disabled = media.matches;
+  });
+}
+preferences();
+media.addEventListener("change", preferences);
+document.addEventListener("keydown", (e) => {
+  if (film) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    dialog.onkeydown = null;
+    palette();
   }
-
-  if (soundToggleBtn && soundIcon) {
-    soundToggleBtn.addEventListener('click', () => {
-      initAudio();
-      soundEnabled = !soundEnabled;
-      if (soundEnabled) {
-        soundIcon.className = 'fa-solid fa-volume-high';
-        soundToggleBtn.title = 'Sound Effects Enabled';
-        playChime(660, 0.1);
-      } else {
-        soundIcon.className = 'fa-solid fa-volume-xmark';
-        soundToggleBtn.title = 'Sound Effects Disabled';
-      }
-    });
-  }
-
-  // Mouse Glow Follower
-  const cursorGlow = document.getElementById('cursorGlow');
-  if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('mousemove', (e) => {
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
-    }, { passive: true });
-  }
-
-  console.log('%c Mohamed Sayed — Portfolio Engine Initialized ', 'background: #00f5d4; color: #07090e; font-weight: bold; border-radius: 4px; padding: 4px 8px;');
 });
+document.addEventListener("click", (e) => {
+  const action = e.target.closest("[data-do]")?.dataset.do;
+  if (!action || ["prev", "next"].includes(action)) return;
+  const [key, id] = action.split(":");
+  dialog.onkeydown = null;
+  if (key === "doc")
+    return viewer([...resumes, ...certificates].find((d) => d.id === id));
+  if (key === "case") return study(projects.find((p) => p.id === id));
+  if (key === "api") return api();
+  if (key === "palette") return palette();
+  dialog.close();
+  if (key === "cinema") return enterFilm();
+  if (key === "role" || key === "overview") {
+    role = resumes.find((r) => r.id === id);
+    const url = new URL(location.href);
+    role ? url.searchParams.set("role", id) : url.searchParams.delete("role");
+    history.replaceState(null, "", url);
+    update();
+    $("#picker " + (role ? ".selected" : "[data-do=overview]")).focus({
+      preventScroll: true,
+    });
+    return;
+  }
+  if (key === "switch") {
+    const url = new URL(location.href);
+    url.hash = "";
+    if (quick) url.searchParams.delete("view");
+    else url.searchParams.set("view", "recruiter");
+    location.href = url.href;
+  }
+  if (key === "theme")
+    localStorage.theme = root.classList.toggle("light") ? "light" : "dark";
+  if (key === "motion") {
+    localStorage.motion = root.classList.toggle("reduce") ? "reduce" : "auto";
+    preferences();
+  }
+  if (key === "copy") copy(contact.email);
+  if (["github", "linkedin"].includes(key))
+    window.open(contact[key], "_blank", "noopener");
+  if (ids.includes(key)) {
+    const target = $("#" + key);
+    if (!target) location.href = "./#" + key;
+    else {
+      location.hash = key;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    }
+  }
+});
+if (!quick) {
+  initLabs($, reduced);
+  gallery();
+  const finalMorph = rail($(".endMark svg")),
+    morph = rail($(".progress svg")),
+    sections = [...document.querySelectorAll("section")];
+  const ticks = [...document.querySelectorAll(".ticks a")];
+  let queued = false,
+    last = -1;
+  function paint() {
+    queued = false;
+    const y = scrollY + innerHeight * 0.4;
+    const index =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+        ? 10
+        : Math.max(
+            0,
+            sections.findLastIndex((s) => s.offsetTop <= y),
+          );
+    const here = sections[index];
+    const fraction =
+      index === 10
+        ? 0
+        : Math.min(1, Math.max(0, (y - here.offsetTop) / here.offsetHeight));
+    morph(index + (reduced() ? 0 : fraction));
+    const endProgress = Math.min(
+      1,
+      Math.max(
+        0,
+        (scrollY + innerHeight - sections[10].offsetTop) /
+          Math.min(innerHeight * 0.65, sections[10].offsetHeight * 0.7),
+      ),
+    );
+    if (endProgress > 0) finalMorph(reduced() ? 10 : 7 + endProgress * 3);
+    if (scrollY < innerHeight * 1.3 && !reduced())
+      $(".art").style.setProperty(
+        "--explode",
+        Math.min(1, scrollY / innerHeight),
+      );
+    $(".progress").classList.toggle("visible", scrollY > innerHeight * 0.68);
+    if (index !== last) {
+      last = index;
+      $("#current").textContent = num(index) + " / 10 — " + journey[index];
+      ticks.forEach((a, i) => a.classList.toggle("past", i <= index));
+      document
+        .querySelectorAll("nav a")
+        .forEach((a) =>
+          a.classList.toggle(
+            "active",
+            a.hash === "#" + ids[index] || (index < 7 && a.hash === "#journey"),
+          ),
+        );
+      $(".endMark").classList.toggle("arrive", index === 10);
+    }
+  }
+  const schedule = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(paint);
+    }
+  };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  new ResizeObserver(schedule).observe($("main"));
+  paint();
+  $(".art").onpointermove = (e) => {
+    if (reduced() || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty(
+      "--tilt",
+      ((e.clientX - r.left) / r.width - 0.5) * 12 + "deg",
+    );
+  };
+}
+if (ids.includes(location.hash.slice(1)))
+  requestAnimationFrame(() =>
+    ($(location.hash) || $("#journey")).scrollIntoView({ behavior: "instant" }),
+  );
+let film;
+async function enterFilm() {
+  if (film) return;
+  const original = document.activeElement;
+  const host = document.createElement("div");
+  film = host;
+  host.id = "film";
+  host.innerHTML = '<button class="filmCancel">Exit cinematic mode ×</button>';
+  document.body.append(host);
+  $("#app").inert = true;
+  const url = new URL(location.href);
+  url.searchParams.set("mode", "cinematic");
+  history.replaceState(null, "", url);
+  let dispose;
+  function exit(dest) {
+    if (!film) return;
+    dispose?.();
+    dialog.close();
+    film.remove();
+    film = null;
+    $("#app").inert = false;
+    url.searchParams.delete("mode");
+    if (dest === "recruiter" || quick) {
+      url.hash = "";
+      if (dest === "recruiter") url.searchParams.set("view", "recruiter");
+      else url.searchParams.delete("view");
+      location.href = url.href;
+    } else {
+      history.replaceState(null, "", url);
+      original?.focus({ preventScroll: true });
+    }
+  }
+  host.querySelector("button").onclick = () => exit();
+  host.querySelector("button").focus();
+  try {
+    const { start } = await import("./src/cinematic/index.js");
+    if (host === film) dispose = start(host, exit, reduced);
+  } catch (error) {
+    console.error(error);
+    host.innerHTML =
+      "<p>Scene unavailable. Check your connection and try again.</p><button>Return to Classic</button>";
+    host.querySelector("button").onclick = () => exit();
+  }
+}
+$("#cinemaEnter")?.addEventListener("click", enterFilm);
+if (params.get("mode") === "cinematic") enterFilm();

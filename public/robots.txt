@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mosayed335.github.io/MYPortfolio/sitemap.xml

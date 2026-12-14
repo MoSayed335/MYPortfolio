@@ -1,0 +1,59 @@
+# Build outputs, local tooling and generated manifests
+node_modules/
+dist/
+coverage/
+tmp/
+.cache/
+.vite/
+playwright-report/
+test-results/
+public/docs/
+src/assets.json
+*.log
+*.tmp
+*.bak
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vs/
+.codex/
+__pycache__/
+
+# Local credentials and configuration
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.secrets.*
+credentials*.json
+secrets*.json
+.aws/
+.ssh/
+
+# Keep unreviewed documents and archived CVs out of new commits.
+*.pdf
+*.doc
+*.docx
+*.odt
+*.xlsx
+*.zip
+private/
+MyCV/*
+MYCertificant/*
+!MyCV/Mohamed_Sayed_Abdelkader.pdf
+!MyCV/Mohamed_Sayed_Abdelkader_Application_Security_CV.pdf
+!MyCV/Mohamed_Sayed_Abdelkader_Application_Support_CV.pdf
+!MyCV/Mohamed_Sayed_Abdelkader_Database_Development_CV.pdf
+!MyCV/Mohamed_Sayed_Abdelkader_Software_Engineering_CV.pdf
+!MyCV/Mohamed_Sayed_Abdelkader_Software_Testing_QA_CV.pdf
+!MYCertificant/cybersecurity_fundamentals_associate.png
+!MYCertificant/introduction_to_cip.png
+!MYCertificant/WhatsApp Image 2026-09-27 at 12.50.12 AM (3).jpeg
+!MYCertificant/WhatsApp Image 2026-09-27 at 12.50.13 AM.jpeg
