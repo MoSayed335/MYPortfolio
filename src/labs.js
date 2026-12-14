@@ -1,20 +1,20 @@
 import { shield } from "./diagrams.js";
 const tables = {
-  Students: [
-    "StudentId PK",
+  Clients: [
+    "ClientId PK",
     "Name NOT NULL",
-    "One student can have many enrollments. Keep their name here so a correction only changes one row.",
+    "One client can make many bookings. Keeping the name here means a correction changes just one row.",
   ],
-  Enrollments: [
-    "StudentId FK",
-    "CourseId FK",
-    "Grade NULL",
-    "The two foreign keys form a composite primary key. This example allows one enrollment per student and course. An index on CourseId helps course lookups.",
+  Bookings: [
+    "BookingId PK",
+    "ClientId FK",
+    "ServiceId FK",
+    "Each booking has its own key so a client can book the same service again. The foreign keys identify the client and service.",
   ],
-  Courses: [
-    "CourseId PK",
+  Services: [
+    "ServiceId PK",
     "Title NOT NULL",
-    "One course can have many students. The junction table resolves this many-to-many relationship without duplicating course titles.",
+    "A service can appear in many bookings. Joining through Bookings gives the clients for each service without duplicating service titles.",
   ],
 };
 const scenarios = [
@@ -95,7 +95,7 @@ export const labs = [
   [
     "Every application",
     "has a foundation.",
-    "Where does a grade belong? In this simplified model of my student project, it belongs to the relationship between a student and a course. Select a table to trace the keys.",
+    "How can a client book the same service twice? In this simplified booking model, each reservation has its own identity. Select a table to trace the keys.",
     "SQL Server · EF Core · LINQ · Normalization",
     `<div id="erd">${Object.entries(tables)
       .map(
@@ -115,7 +115,7 @@ export const labs = [
           "</button>",
       )
       .join("")}</div><p id="relation"></p>
-<select id="query" aria-label="Illustrative read-only SQL"><option>Course roster</option><option>Enrollment counts</option></select><pre id="sql"></pre>`,
+<select id="query" aria-label="Illustrative read-only SQL"><option>Clients by service</option><option>Booking counts</option></select><pre id="sql"></pre>`,
   ],
   [
     "Turning data",
@@ -215,8 +215,8 @@ export function initLabs($, reduced) {
   entities[1].click();
   $("#query").onchange = () =>
     ($("#sql").textContent = $("#query").selectedIndex
-      ? "SELECT CourseId, COUNT(*) AS Total\nFROM Enrollments GROUP BY CourseId\n\nExample result   12  |  2"
-      : "SELECT s.Name FROM Students s\nJOIN Enrollments e ON s.StudentId = e.StudentId\nWHERE e.CourseId = 12\n\nExample rows   Noor  ·  Ali");
+      ? "SELECT ServiceId, COUNT(*) AS Total\nFROM Bookings GROUP BY ServiceId\n\nExample result   12  |  2"
+      : "SELECT c.Name FROM Clients c\nJOIN Bookings b ON c.ClientId = b.ClientId\nWHERE b.ServiceId = 12\n\nExample rows   Noor  ·  Ali");
   $("#query").onchange();
   $("#send").onclick = async () => {
     const [q, code, status, last] = scenarios[$("#scenario").selectedIndex];

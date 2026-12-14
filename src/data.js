@@ -15,6 +15,7 @@ export const contact = {
 export const skills = {
   backend:
     "C# · ASP.NET Core MVC & Web API · REST · Dependency Injection · SignalR · Hangfire · Docker",
+  mobile: "Flutter · Dart · Provider",
   data: "SQL Server · Entity Framework Core · LINQ",
   design: "SOLID · Clean Architecture · CQRS · MediatR · Repository Pattern",
   testing: "Postman · xUnit · Moq · Integration testing",
@@ -163,8 +164,8 @@ export const resumes = [
     "Software Engineer",
     "Software_Engineering",
     "Designing maintainable applications and checking behavior with unit and integration tests.",
-    "SOLID · CQRS · MediatR · xUnit",
-    ["lost", "jobs", "shop"],
+    "SOLID · CQRS · MediatR · xUnit · Flutter · Dart",
+    ["lost", "jobs", "shop", "attendance"],
     ["digitera", "dotnet"],
     "#98c5ff",
   ],
@@ -183,8 +184,8 @@ export const resumes = [
     "Application Security",
     "Application_Security",
     "Seeking internship experience in application security. My projects cover access control and upload validation.",
-    "Identity · JWT · SQL Server row-level security",
-    ["lost", "student", "shop"],
+    "Identity · JWT · Upload validation",
+    ["lost", "shop"],
     ["ocfa", "icip"],
     "#eab3ff",
   ],
@@ -192,9 +193,9 @@ export const resumes = [
     "database",
     "Database Development",
     "Database_Development",
-    "Relational modeling for course enrollment, booking and claim workflows.",
+    "Relational modeling for booking and claim workflows.",
     "SQL Server · EF Core · Migrations · LINQ",
-    ["student", "booking", "lost"],
+    ["booking", "lost"],
     ["dotnet"],
     "#87dbcc",
   ],
@@ -297,20 +298,26 @@ export const projects = [
     },
   ],
   [
-    "student",
-    "Student Management",
-    "Student_Manegment_System",
-    "Relational data design",
-    "Student|Enrollment|Course",
-    "Database design",
-    "How can students share courses without sharing private records?",
-    "I modeled departments, instructors, courses, enrollments and grades in SQL Server.",
-    "An enrollment gives each grade a place to live without repeating course details.",
+    "attendance",
+    "Smart Attendance System",
+    "student_attendance",
+    "Intelligent Attendance Management",
+    "Session|Check-in|Review",
+    "Mobile Application Development · Flutter & Dart",
+    "How can instructors accept check-ins for a limited time and still let students challenge an incorrect mark?",
+    "I built a Flutter prototype with separate student and instructor dashboards. Instructors open timed sessions. Students check in, review their records across courses and request corrections. The app runs on in-memory sample data.",
+    "Keeping the correction request separate from the attendance record lets an instructor review the reason before changing a mark.",
     {
-      Database:
-        "Enrollment connects students and courses in a many-to-many relationship.",
-      Security:
-        "Row-level security scopes student and instructor access. National IDs are encrypted.",
+      Features:
+        "Students can review a calendar, track streaks and compare points on a leaderboard. Instructors can explore attendance heatmaps, see absence risk flags and approve or reject corrections.",
+      Architecture:
+        "The core layer defines themes and rules. The data layer holds Dart models and three ChangeNotifier providers for authentication, attendance and gamification. The presentation layer separates shared widgets from role-specific screens.",
+      Technologies:
+        "Flutter and Dart power the Material interface. Provider shares state across screens, table_calendar displays attendance by date and percent_indicator draws progress indicators.",
+      Challenges:
+        "A check-in must fall within an open session. The attendance provider checks for duplicates and conflicting check-ins across courses within five minutes, then applies the late threshold.",
+      Decisions:
+        "I kept the records in memory so both roles can try the full review flow without a server. Approving a request updates the matching record and marks it as corrected. Changes last only for the current run.",
     },
   ],
   [

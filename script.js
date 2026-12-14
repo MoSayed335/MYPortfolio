@@ -123,7 +123,7 @@ function update() {
   const featured = role
     ? role.projects.map((id) => projects.find((p) => p.id === id))
     : projects;
-  $("#work").innerHTML = (quick ? featured.slice(0, 3) : projects)
+  $("#work").innerHTML = (quick ? featured.slice(0, 4) : projects)
     .map(projectRow)
     .join("");
   if (role)
@@ -138,7 +138,8 @@ function update() {
   if (quick) {
     $("#summary").textContent = role?.description || profile.summary;
     $("#stack").textContent =
-      role?.skills || skills.backend + " · " + skills.data;
+      role?.skills ||
+      skills.backend + " · " + skills.data + " · " + skills.mobile;
     $("#quickCert").innerHTML = certificates
       .filter((c) => (role ? role.certificates.includes(c.id) : c.featured))
       .map((c) => btn("doc:" + c.id, c.title + " ↗"))
@@ -157,7 +158,7 @@ const commands = () => [
   ["github", "GitHub"],
   ["linkedin", "LinkedIn"],
   ...resumes.map((r) => ["doc:" + r.id, "Resume / " + r.title]),
-  ...projects.map((p) => ["case:" + p.id, "Project / " + p.title]),
+  ...projects.map((p) => ["case:" + p.id, "Project / " + p.title, p.role]),
 ];
 function palette() {
   open(
@@ -168,7 +169,9 @@ function palette() {
   input.oninput = () =>
     ($("#commands").innerHTML =
       commands()
-        .filter(([, t]) => t.toLowerCase().includes(input.value.toLowerCase()))
+        .filter(([, t, tags = ""]) =>
+          (t + " " + tags).toLowerCase().includes(input.value.toLowerCase()),
+        )
         .map(([a, t]) => btn(a, t))
         .join("") || "No matches");
   input.oninput();

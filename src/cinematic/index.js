@@ -1,5 +1,6 @@
 import "./film.css";
 import {
+  attendanceGuide,
   channels,
   numbers,
   description,
@@ -81,7 +82,12 @@ export function start(host, exit, reduced) {
     results = [],
     status = "",
     statusIndex = -1;
-  const focus = () => channels[chapter];
+  const onAttendance = () =>
+    chapter === 7 && projects[choice]?.id === attendanceGuide.project;
+  const focus = () =>
+    onAttendance()
+      ? { ...channels[chapter], ...attendanceGuide }
+      : channels[chapter];
   const goto = (i) => (i + 10) % 10;
   const introSkip = () => pref("skip", "0") === "1";
   host.innerHTML = `<canvas aria-hidden="true"></canvas><div id="flat"></div><div class="lens"></div><div id="filmScene"></div>
@@ -181,7 +187,7 @@ export function start(host, exit, reduced) {
         B("item:1", "Tree") +
         B("item:2", "Graph"),
       B("item:" + ((choice + 1) % 3), "Follow relationship →") +
-        B("case:student", "Case study"),
+        B("case:booking", "Case study"),
       B("send", "Send request →", "hot") +
         B("case:booking", "Booking platform"),
       B("toggle", toggle ? "Stack layers" : "Separate layers") +
@@ -361,7 +367,8 @@ export function start(host, exit, reduced) {
     progress = 0;
     itemUI();
     flatStory();
-    if (announce) speak(description(chapter, j)[1], "Pointing");
+    if (onAttendance()) speak(attendanceGuide.summary, "Pointing");
+    else if (announce) speak(description(chapter, j)[1], "Pointing");
   }
   function startDemo(which) {
     if (which === "sort") {
@@ -831,14 +838,21 @@ export function start(host, exit, reduced) {
           toggle = true;
           itemUI();
         }
-        if ([0, 2, 6, 7, 8, 9].includes(chapter)) {
+        if (chapter === 7) {
+          const idx =
+            time < 4
+              ? Math.floor(time / 1.4)
+              : projects.findIndex((p) => p.id === attendanceGuide.project);
+          if (idx !== choice) choose(idx, false);
+        } else if ([0, 2, 6, 8, 9].includes(chapter)) {
           const idx = Math.min(
             models[chapter].length - 1,
             Math.floor(time / (chapter === 0 ? 0.98 : 1.69)),
           );
           if (idx !== choice) choose(idx, false);
         }
-        if (time > (chapter === 3 ? 7.75 : 4.86)) change(1, true);
+        if (time > (chapter === 3 ? 7.75 : chapter === 7 ? 10 : 4.86))
+          change(1, true);
       }
       if (scene === "world") demo();
     } else if (tour && time > 5.7) {

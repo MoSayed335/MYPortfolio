@@ -24,6 +24,8 @@ try {
   });
   await p.locator("[data-film=tour]").first().click();
   const start = Date.now();
+  await p.waitForSelector('[data-film="case:attendance"]', { timeout: 115000 });
+  assert.match(await p.textContent("#caption"), /Flutter application/);
   await p.waitForSelector("[data-scene=ending]", { timeout: 135000 });
   await p.waitForTimeout(5500);
   console.log("Tour seconds", (Date.now() - start) / 1000);

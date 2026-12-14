@@ -77,7 +77,7 @@ The OPSWAT documents read “Mohamed Sayed”, DIGITERA reads “Mohamed Sayed A
 
 ### Project and link review
 
-Six case studies use the CVs and the local GitHub exports. Shatbly appears as Shtbly in the CV and Servers-Booking-Platform on the owner’s GitHub. The student repository uses the original spelling Student_Manegment_System. LostAndFound.API and JobApplication.API are distinct bootcamp projects. The other two cases cover Ecommerce-API and Cinema. The original [repository inventory](clean_repos.json) preserves other projects and exercises. The gallery prioritizes projects with specific implementation evidence.
+The six case studies draw on the CVs, repository exports and source code. Shatbly appears as Shtbly in the CV and Servers-Booking-Platform on the owner’s GitHub. [Smart Attendance System](https://github.com/MoSayed335/student_attendance) is a Flutter and Dart prototype with timed check-ins, correction requests and in-memory sample data. LostAndFound.API and JobApplication.API are distinct bootcamp projects. The other two cases cover Ecommerce-API and Cinema. The [repository inventory](clean_repos.json) preserves other projects and exercises. The gallery prioritizes projects with specific implementation evidence.
 
 HTTP checks returned 200 for the six linked repositories, GitHub and LinkedIn profiles, both printed OPSWAT URLs and the existing portfolio. HTTP success confirms reachability only. The alternate Ahmedweb22 booking link, CodeAlpha_JobBoardPlatform, API-Review, Shatbly_API and Exams_Manegment_System timed out during the audit. E-commerce2 returned 504. No independently verified live application demo was available.
 

@@ -17,11 +17,18 @@ import {
   pipeline,
   tips,
 } from "../labs.js";
+export const attendanceGuide = {
+  summary:
+    "Here, Mohamed explores mobile development through a Flutter application designed to simplify student attendance management.",
+  project: "attendance",
+  tech: skills.mobile,
+  role: "software-engineer",
+};
 export const numbers = (i) => String(i + 1).padStart(2, "0");
 const narration = [
   "Mohamed studies Computer Science in Cairo and expects to graduate in 2027.",
   "Watch neighboring values swap places until the array is in order.",
-  "One enrollment connects a student to a course and a grade.",
+  "Each booking connects a client to a service.",
   "Backend .NET is Mohamed’s focus. Follow this booking request through ASP.NET Core to SQL Server.",
   "The booking rules can stay independent of HTTP and SQL.",
   "A test passes when the response matches the expected result.",
@@ -54,11 +61,11 @@ export const channels = [
   [
     "Database Design",
     "#a5ccff",
-    "A grade needs both a student and a course.",
-    "Mohamed modeled enrollment in SQL Server. A linking table lets students take many courses without repeating their names.",
+    "What if a client books the same service twice?",
+    "Each reservation has its own booking ID. The client and service IDs can repeat without losing the earlier booking.",
     "Select a table to inspect its keys.",
     skills.data,
-    "student",
+    "booking",
     "database",
   ],
   [
